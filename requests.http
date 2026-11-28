@@ -1,0 +1,102 @@
+@baseUrl = http://localhost:3000
+@apiKey = perpustakaan123
+
+### 1. GET daftar buku
+GET {{baseUrl}}/buku
+
+### 2. GET daftar buku dengan filter kategori sains
+GET {{baseUrl}}/buku?kategori=sains
+
+### 3. GET detail buku yang tersedia
+GET {{baseUrl}}/buku/1
+
+### 4. GET detail buku yang tidak tersedia (404)
+GET {{baseUrl}}/buku/999
+
+### 5. GET URL tidak dikenal (ROUTE_NOT_FOUND)
+GET {{baseUrl}}/halaman-tidak-ada
+
+### 6. POST tambah buku (201)
+POST {{baseUrl}}/buku
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+    "judul": "Buku REST Client",
+    "penulis": "Anji Alawi",
+    "tahun": 2025,
+    "stok": 3,
+    "kategori": "sains"
+}
+
+### 7. POST tanpa API Key (401)
+POST {{baseUrl}}/buku
+Content-Type: application/json
+
+{
+    "judul": "Buku Tanpa Key",
+    "penulis": "Anji Alawi",
+    "tahun": 2025,
+    "stok": 3,
+    "kategori": "sains"
+}
+
+### 8. POST validasi gagal (422)
+POST {{baseUrl}}/buku
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+    "judul": "A",
+    "penulis": "B",
+    "tahun": 1800,
+    "stok": -1,
+    "kategori": "lain"
+}
+
+### 9. POST judul duplikat (409)
+POST {{baseUrl}}/buku
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+    "judul": "Buku REST Client",
+    "penulis": "Anji Alawi",
+    "tahun": 2025,
+    "stok": 3,
+    "kategori": "sains"
+}
+
+### 10. DELETE buku tersedia (204)
+DELETE {{baseUrl}}/buku/1
+x-api-key: {{apiKey}}
+
+### 11. DELETE buku tidak tersedia (404)
+DELETE {{baseUrl}}/buku/999
+x-api-key: {{apiKey}}
+
+### 12. PUT - Memperbarui buku (200)
+PUT {{baseUrl}}/buku/2
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+  "judul": "Fisika Dasar Revisi",
+  "penulis": "Anji Alawi",
+  "tahun": 2026,
+  "stok": 10,
+  "kategori": "sains"
+}
+
+### 13. PUT - Buku tidak ditemukan (404)
+PUT {{baseUrl}}/buku/999
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+  "judul": "Buku Pengujian",
+  "penulis": "Anji Alawi",
+  "tahun": 2026,
+  "stok": 5,
+  "kategori": "novel"
+}
